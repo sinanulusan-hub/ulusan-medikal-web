@@ -1,0 +1,81 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { METIN, YOL, type Dil } from '../i18n/metin';
+import { sirket, markalar, iletisim } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  lang?: Dil;
+  noindex?: boolean;
+}
+const { title, description, lang = 'tr', noindex = false } = Astro.props;
+const t = METIN[lang];
+const site = Astro.site!;
+const canonical = new URL(Astro.url.pathname, site);
+const trUrl = new URL(YOL.tr.ana, site);
+const enUrl = new URL(YOL.en.ana, site);
+
+const ld = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Ulusan Medikal',
+  legalName: sirket.unvan,
+  url: site.href,
+  logo: new URL('/logo.png', site).href,
+  email: iletisim.eposta,
+  telephone: iletisim.telefon,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Üniversiteler Mah. 1596 Cad. No: 95A İç Kapı No: 16',
+    addressLocality: 'Çankaya',
+    addressRegion: 'Ankara',
+    addressCountry: 'TR',
+  },
+  founder: { '@type': 'Person', name: 'Sinan Ulusan' },
+  brand: [
+    { '@type': 'Brand', name: 'Travmavet', url: markalar.travmavet },
+    { '@type': 'Brand', name: 'Vimics', url: markalar.vimics },
+    { '@type': 'Brand', name: 'RebonaVet', url: markalar.rebonavet },
+  ],
+  description: t.description,
+}).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {!noindex && (
+      <>
+        <link rel="alternate" hreflang="tr" href={trUrl} />
+        <link rel="alternate" hreflang="en" href={enUrl} />
+        <link rel="alternate" hreflang="x-default" href={trUrl} />
+      </>
+    )}
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ulusan Medikal" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/og.jpg', site)} />
+    <meta property="og:locale" content={lang === 'tr' ? 'tr_TR' : 'en_GB'} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    {!noindex && <script type="application/ld+json" set:html={ld} />}
+  </head>
+  <body>
+    <a class="sr-only" href="#icerik">{t.icerigeGec}</a>
+    <Header dil={lang} />
+    <main id="icerik"><slot /></main>
+    <Footer dil={lang} />
+  </body>
+</html>

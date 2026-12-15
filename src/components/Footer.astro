@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo/ulusan-medikal-beyaz.png';
+import { sirket, markalar } from '../data/site';
+import { METIN, type Dil } from '../i18n/metin';
+interface Props { dil: Dil }
+const { dil } = Astro.props;
+const t = METIN[dil];
+const yil = new Date().getFullYear();
+---
+<footer class="ftr">
+  <div class="wrap ftr-ust">
+    <Image src={logo} alt="Ulusan Medikal" width={180} />
+    <nav aria-label={t.ftrMarkalar}>
+      <a href={markalar.travmavet} target="_blank" rel="noopener">travmavet.com</a>
+      <a href={markalar.vimics} target="_blank" rel="noopener">vimics.vet</a>
+      <a href={markalar.rebonavet} target="_blank" rel="noopener">rebona.vet</a>
+    </nav>
+  </div>
+  <div class="wrap ftr-alt">
+    <p>{sirket.unvan}<br />{sirket.adres}</p>
+    <p>© {yil} Ulusan Medikal. {t.ftrHaklar}</p>
+  </div>
+</footer>
+
+<style>
+  .ftr { background: var(--gece); color: #a9bdc8; font-size: 0.9rem; }
+  .ftr-ust { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; padding-block: 48px 36px; }
+  .ftr-ust img { width: 96px; height: auto; }
+  .ftr nav { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+  .ftr nav a { color: #fff; text-decoration: none; font-weight: 550; }
+  .ftr nav a:hover { color: var(--turkuaz); }
+  .ftr-alt { border-top: 1px solid #ffffff1f; padding-block: 24px 32px; display: grid; gap: 10px; font-size: 0.8rem; line-height: 1.55; color: #8aa1ad; }
+  @media (min-width: 768px) { .ftr-alt { grid-template-columns: 1fr auto; gap: 32px; } .ftr-alt p:last-child { text-align: right; } }
+</style>

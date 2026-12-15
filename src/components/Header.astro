@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo/ulusan-medikal.png';
+import { METIN, YOL, type Dil } from '../i18n/metin';
+
+interface Props { dil: Dil }
+const { dil } = Astro.props;
+const t = METIN[dil];
+const digerDil = t.digerDil.lang as Dil;
+---
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a href={YOL[dil].ana} class="marka" aria-label={t.anaSayfa}>
+      <Image src={logo} alt="Ulusan Medikal" width={180} loading="eager" />
+    </a>
+
+    <nav class="nav-genis" aria-label={t.anaMenu}>
+      {t.menu.map((m) => <a href={m.href}>{m.ad}</a>)}
+    </nav>
+
+    <div class="hdr-son">
+      <a class="dil" href={YOL[digerDil].ana} hreflang={digerDil} lang={digerDil} aria-label={t.digerDil.ad}>{t.digerDil.kisa}</a>
+      <details class="nav-mob">
+        <summary aria-label={t.menuAc}>
+          <span class="bar"></span><span class="bar"></span>
+        </summary>
+        <nav aria-label={t.anaMenu}>
+          {t.menu.map((m) => <a href={m.href}>{m.ad}</a>)}
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Mobil menüde bir bağlantıya dokununca menüyü kapat
+  document.querySelectorAll<HTMLDetailsElement>('.nav-mob').forEach((d) =>
+    d.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => d.removeAttribute('open'))),
+  );
+</script>
+
+<style>
+  .hdr { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.94); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--cizgi); }
+  .hdr-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 64px; }
+  .marka img { width: 78px; height: auto; }
+  .nav-genis { display: none; }
+  .hdr-son { display: flex; align-items: center; gap: 4px; }
+  .dil { font-size: 0.86rem; font-weight: 700; text-decoration: none; padding: 10px 8px; color: var(--gri); letter-spacing: .04em; }
+  .dil:hover { color: var(--mavi); }
+
+  .nav-mob summary { list-style: none; width: 44px; height: 48px; display: grid; place-content: center; gap: 6px; cursor: pointer; border-radius: 8px; }
+  .nav-mob summary::-webkit-details-marker { display: none; }
+  .bar { display: block; width: 22px; height: 2px; background: var(--murekkep); border-radius: 2px; transition: transform .2s; }
+  .nav-mob[open] .bar:first-child { transform: translateY(4px) rotate(45deg); }
+  .nav-mob[open] .bar:last-child { transform: translateY(-4px) rotate(-45deg); }
+  .nav-mob nav { position: absolute; left: 0; right: 0; top: 64px; background: #fff; border-bottom: 1px solid var(--cizgi); padding: 4px var(--pad) 20px; display: grid; box-shadow: 0 24px 32px -24px rgba(10,34,48,.3); }
+  .nav-mob nav a { padding: 15px 0; font-size: 1.1rem; font-weight: 600; text-decoration: none; color: var(--murekkep); border-bottom: 1px solid var(--cizgi); }
+
+  @media (min-width: 960px) {
+    .hdr-in { height: 76px; }
+    .marka img { width: 100px; }
+    .nav-genis { display: flex; gap: 28px; }
+    .nav-genis a { text-decoration: none; font-weight: 550; font-size: 0.95rem; color: var(--murekkep); }
+    .nav-genis a:hover { color: var(--mavi); }
+    .nav-mob { display: none; }
+  }
+</style>

@@ -1,0 +1,285 @@
+---
+import { Image } from 'astro:assets';
+import { METIN, type Dil } from '../i18n/metin';
+import { iletisim, sirket, markalar, partner } from '../data/site';
+
+import fotoOlcum from '../assets/foto/uretim-olcum.jpg';
+import fotoMikroskop from '../assets/foto/uretim-mikroskop.jpg';
+import fotoTasarim from '../assets/foto/uretim-tasarim.jpg';
+import fotoCnc from '../assets/foto/uretim-cnc.jpg';
+import fotoSet from '../assets/foto/uretim-set-kontrol.jpg';
+import fotoWvoc from '../assets/foto/wvoc-2026-05.jpg';
+import fotoKurucu from '../assets/foto/egitim-25.jpg';
+
+import logoTravmavet from '../assets/logo/travmavet.png';
+import logoVimics from '../assets/logo/vimics.png';
+import logoRebona from '../assets/logo/rebonavet.svg';
+import logoOrthomed from '../assets/logo/orthomed_band.png';
+import logoNeuromed from '../assets/logo/neuromed_band.png';
+
+interface Props { dil: Dil }
+const { dil } = Astro.props;
+const t = METIN[dil];
+
+const markaListesi = [
+  { id: 'travmavet', ad: 'Travmavet', logo: logoTravmavet, url: markalar.travmavet, alan: 'travmavet.com', ...t.marka.travmavet },
+  { id: 'vimics', ad: 'Vimics', logo: logoVimics, url: markalar.vimics, alan: 'vimics.vet', ...t.marka.vimics },
+  { id: 'rebonavet', ad: 'RebonaVet', logo: logoRebona, url: markalar.rebonavet, alan: 'rebona.vet', ...t.marka.rebonavet },
+];
+
+const calismaFoto = [
+  { src: fotoTasarim, alt: t.clsFoto.tasarim },
+  { src: fotoCnc, alt: t.clsFoto.cnc },
+  { src: fotoMikroskop, alt: t.clsFoto.olcum },
+  { src: fotoSet, alt: t.clsFoto.set },
+];
+---
+
+<section class="hero">
+  <div class="wrap hero-izgara">
+    <div class="hero-metin">
+      <h1>{t.heroH1}</h1>
+      <p class="giris">{t.heroLead}</p>
+      <div class="hero-btn">
+        <a class="btn btn-ana" href="#markalar">{t.heroBtn1}</a>
+        <a class="btn btn-ikinci" href="#iletisim">{t.heroBtn2}</a>
+      </div>
+    </div>
+    <figure class="hero-foto">
+      <Image src={fotoOlcum} alt={t.heroAlt} widths={[480, 720, 1080]} sizes="(min-width: 960px) 40vw, 100vw" loading="eager" fetchpriority="high" />
+    </figure>
+  </div>
+
+  <div class="wrap">
+    <div class="antet" role="group" aria-labelledby="antet-baslik">
+      <div class="antet-ust">
+        <h2 id="antet-baslik">{t.antetBaslik}</h2>
+        <span class="arti" aria-hidden="true"></span>
+      </div>
+      <dl class="antet-izgara">
+        {t.antet.map(([ad, deger]) => (
+          <div class="antet-hucre">
+            <dt>{ad}</dt>
+            <dd>{deger}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="bolum markalar" id="markalar" aria-labelledby="markalar-h">
+  <div class="wrap">
+    <div class="bolum-bas">
+      <h2 id="markalar-h">{t.mrkH2}</h2>
+      <p class="giris">{t.mrkLead}</p>
+    </div>
+    <ul class="marka-liste">
+      {markaListesi.map((m) => (
+        <li class="marka-satir">
+          <div class={`marka-logo logo-${m.id}`}>
+            <Image src={m.logo} alt={m.ad} width={360} />
+          </div>
+          <div class="marka-metin">
+            <h3>{m.baslik}</h3>
+            <p>{m.metin}</p>
+          </div>
+          <a class="marka-git" href={m.url} target="_blank" rel="noopener">
+            <span class="sr-only">{m.ad}: {t.mrkGit}, </span>{m.alan}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section class="bolum calisma" id="calisma" aria-labelledby="calisma-h">
+  <div class="wrap calisma-izgara">
+    <div class="calisma-metin">
+      <h2 id="calisma-h">{t.clsH2}</h2>
+      <p class="giris">{t.clsLead}</p>
+      <dl class="calisma-liste">
+        {t.cls.map(([baslik, metin]) => (
+          <div>
+            <dt>{baslik}</dt>
+            <dd>{metin}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+    <div class="calisma-foto">
+      {calismaFoto.map((f) => (
+        <Image src={f.src} alt={f.alt} widths={[360, 540, 720]} sizes="(min-width: 960px) 26vw, 50vw" />
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="bolum dunyada" id="dunyada" aria-labelledby="dunyada-h">
+  <div class="wrap dunyada-izgara">
+    <figure class="dunyada-foto">
+      <Image src={fotoWvoc} alt={t.dnyFotoAlt} widths={[480, 720, 1080]} sizes="(min-width: 960px) 38vw, 100vw" />
+      <figcaption>{t.dnyFotoAlti}</figcaption>
+    </figure>
+    <div class="dunyada-metin">
+      <h2 id="dunyada-h">{t.dnyH2}</h2>
+      <p>{t.dnyMetin}</p>
+      <div class="partner-logolar">
+        <a href={partner.orthomed} target="_blank" rel="noopener"><Image src={logoOrthomed} alt="Orthomed" width={280} /></a>
+        <a href={partner.neuromed} target="_blank" rel="noopener"><Image src={logoNeuromed} alt="Neuromed" width={360} /></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bolum hakkimizda" id="hakkimizda" aria-labelledby="hakkimizda-h">
+  <div class="wrap hakkimizda-izgara">
+    <figure class="hakkimizda-foto">
+      <Image src={fotoKurucu} alt={t.hakFotoAlt} widths={[480, 720, 1080]} sizes="(min-width: 960px) 34vw, 100vw" />
+    </figure>
+    <div class="hakkimizda-metin">
+      <h2 id="hakkimizda-h">{t.hakH2}</h2>
+      {t.hakMetin.map((p) => <p>{p}</p>)}
+    </div>
+  </div>
+</section>
+
+<section class="bolum iletisim" id="iletisim" aria-labelledby="iletisim-h">
+  <div class="wrap iletisim-izgara">
+    <div>
+      <h2 id="iletisim-h">{t.iltH2}</h2>
+      <p class="giris">{t.iltLead}</p>
+    </div>
+    <dl class="iletisim-liste">
+      <div><dt>{t.iltEposta}</dt><dd><a href={`mailto:${iletisim.eposta}`}>{iletisim.eposta}</a></dd></div>
+      <div><dt>{t.iltTelefon}</dt><dd><a href={iletisim.telefonLink}>{iletisim.telefon}</a></dd></div>
+      <div><dt>{t.iltAdres}</dt><dd>{sirket.adres}</dd></div>
+    </dl>
+  </div>
+</section>
+
+<style>
+  /* Hero */
+  .hero { padding-top: 40px; }
+  .hero-izgara { display: grid; gap: 32px; }
+  .hero-metin { display: grid; gap: 22px; align-content: center; }
+  .hero h1 { max-width: 17ch; }
+  .hero-btn { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+  .hero-foto { margin: 0; }
+  .hero-foto img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 45%; border-radius: 4px; }
+
+  /* Kurumsal bilgi tablosu: teknik çizim anteti gibi. Sitenin tek gösterişli öğesi. */
+  .antet { position: relative; margin-top: 40px; border: 1.5px solid var(--murekkep); background: #fff; }
+  .antet::before, .antet::after { content: ''; position: absolute; width: 14px; height: 14px; border-color: var(--turkuaz); border-style: solid; }
+  .antet::before { top: -9px; left: -9px; border-width: 2px 0 0 2px; }
+  .antet::after { bottom: -9px; right: -9px; border-width: 0 2px 2px 0; }
+  .antet-ust { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1.5px solid var(--murekkep); }
+  .antet-ust h2 { font-size: 0.95rem; font-stretch: 118%; font-weight: 650; letter-spacing: 0.01em; }
+  .arti { position: relative; width: 16px; height: 16px; }
+  .arti::before, .arti::after { content: ''; position: absolute; background: var(--turkuaz); }
+  .arti::before { left: 5px; top: 0; width: 6px; height: 16px; }
+  .arti::after { top: 5px; left: 0; width: 16px; height: 6px; background: var(--mavi); }
+  .antet-izgara { display: grid; margin: 0; }
+  .antet-hucre { padding: 12px 16px 14px; border-top: 1px solid var(--cizgi); }
+  .antet-hucre:first-child { border-top: 0; }
+  .antet dt { font-size: 0.8rem; color: var(--gri); margin-bottom: 2px; }
+  .antet dd { margin: 0; font-size: 0.98rem; font-weight: 550; line-height: 1.4; }
+
+  @media (min-width: 640px) {
+    .antet-izgara { grid-template-columns: 1fr 1fr; }
+    .antet-hucre { border-left: 1px solid var(--cizgi); }
+    .antet-hucre:nth-child(odd) { border-left: 0; }
+    .antet-hucre:nth-child(2) { border-top: 0; }
+  }
+  @media (min-width: 960px) {
+    .hero { padding-top: 64px; }
+    .hero-izgara { grid-template-columns: 7fr 5fr; gap: 56px; align-items: end; }
+    .hero-metin { padding-bottom: 8px; }
+    .hero-foto img { aspect-ratio: 4 / 5; }
+    .antet { margin-top: 56px; }
+    .antet-izgara { grid-template-columns: repeat(3, 1fr); }
+    .antet-hucre:nth-child(odd) { border-left: 1px solid var(--cizgi); }
+    .antet-hucre:nth-child(3n + 1) { border-left: 0; }
+    .antet-hucre:nth-child(-n + 3) { border-top: 0; }
+  }
+
+  /* Bölüm başlıkları */
+  .bolum-bas { display: grid; gap: 16px; margin-bottom: 40px; }
+
+  /* Markalar: kart değil, çizgilerle ayrılmış satırlar */
+  .marka-liste { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--murekkep); }
+  .marka-satir { display: grid; gap: 16px; padding: 28px 0; border-bottom: 1px solid var(--cizgi); }
+  .marka-logo img { height: 34px; width: auto; }
+  .logo-vimics img { height: 30px; }
+  .logo-rebonavet img { height: 44px; }
+  .marka-metin { display: grid; gap: 8px; max-width: 60ch; }
+  .marka-metin p { color: var(--gri); }
+  .marka-git { font-weight: 600; justify-self: start; text-underline-offset: 4px; }
+  @media (min-width: 960px) {
+    .bolum-bas { grid-template-columns: 5fr 7fr; align-items: end; gap: 56px; margin-bottom: 56px; }
+    .marka-satir { grid-template-columns: 240px 1fr auto; align-items: center; gap: 48px; padding: 36px 0; }
+  }
+
+  /* Nasıl çalışıyoruz */
+  .calisma { background: var(--acik); }
+  .calisma-izgara { display: grid; gap: 40px; }
+  .calisma-metin { display: grid; gap: 18px; align-content: start; }
+  .calisma-liste { margin: 14px 0 0; display: grid; }
+  .calisma-liste div { padding: 18px 0; border-top: 1px solid var(--cizgi); }
+  .calisma-liste dt { font-weight: 650; font-stretch: 110%; margin-bottom: 4px; }
+  .calisma-liste dd { margin: 0; color: var(--gri); }
+  .calisma-foto { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .calisma-foto img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 4px; }
+  .calisma-foto img:nth-child(even) { transform: translateY(32px); }
+  @media (min-width: 960px) {
+    .calisma-izgara { grid-template-columns: 5fr 6fr; gap: 72px; }
+    .calisma-foto { gap: 16px; padding-bottom: 48px; }
+    .calisma-foto img:nth-child(even) { transform: translateY(56px); }
+  }
+
+  /* Dünyada */
+  .dunyada { background: var(--gece); color: #d4e2e9; }
+  .dunyada h2 { color: #fff; }
+  .dunyada-izgara { display: grid; gap: 36px; }
+  .dunyada-foto { margin: 0; }
+  .dunyada-foto img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; }
+  .dunyada-foto figcaption { margin-top: 10px; font-size: 0.85rem; color: #8aa1ad; }
+  .dunyada-metin { display: grid; gap: 20px; align-content: center; }
+  .dunyada-metin p { max-width: 56ch; font-size: 1.08rem; }
+  .partner-logolar { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+  .partner-logolar a { display: grid; place-items: center; background: #fff; border-radius: 6px; height: 76px; padding: 0 22px; }
+  .partner-logolar img { height: 44px; width: auto; }
+  .partner-logolar a:last-child img { height: 20px; }
+  .partner-logolar a:hover { outline: 2px solid var(--turkuaz); outline-offset: 2px; }
+  @media (min-width: 960px) {
+    .dunyada-izgara { grid-template-columns: 5fr 6fr; gap: 72px; }
+  }
+
+  @media (max-width: 959px) { .dunyada-metin { order: -1; } }
+
+  /* Hakkımızda */
+  .hakkimizda-izgara { display: grid; gap: 36px; }
+  .hakkimizda-foto { margin: 0; }
+  .hakkimizda-foto img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; }
+  .hakkimizda-metin { display: grid; gap: 18px; align-content: center; }
+  .hakkimizda-metin p { max-width: 60ch; color: var(--gri); }
+  .hakkimizda-metin h2 { max-width: 18ch; margin-bottom: 4px; }
+  @media (min-width: 960px) {
+    .hakkimizda-izgara { grid-template-columns: 4fr 6fr; gap: 72px; }
+  }
+
+  @media (max-width: 959px) { .hakkimizda-metin { order: -1; } }
+
+  /* İletişim */
+  .iletisim { background: var(--acik); }
+  .iletisim-izgara { display: grid; gap: 32px; }
+  .iletisim-izgara > div:first-child { display: grid; gap: 16px; align-content: start; }
+  .iletisim-liste { margin: 0; border-top: 1.5px solid var(--murekkep); }
+  .iletisim-liste div { padding: 16px 0; border-bottom: 1px solid var(--cizgi); display: grid; gap: 2px; }
+  .iletisim-liste dt { font-size: 0.85rem; color: var(--gri); }
+  .iletisim-liste dd { margin: 0; font-size: 1.08rem; font-weight: 550; }
+  @media (min-width: 960px) {
+    .iletisim-izgara { grid-template-columns: 5fr 6fr; gap: 72px; }
+    .iletisim-liste div { grid-template-columns: 140px 1fr; align-items: baseline; }
+  }
+</style>

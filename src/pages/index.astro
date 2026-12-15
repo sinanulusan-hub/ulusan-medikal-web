@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import AnaSayfa from '../components/AnaSayfa.astro';
+import { METIN } from '../i18n/metin';
+const t = METIN.tr;
+---
+<Base title={t.title} description={t.description} lang="tr">
+  <AnaSayfa dil="tr" />
+</Base>
