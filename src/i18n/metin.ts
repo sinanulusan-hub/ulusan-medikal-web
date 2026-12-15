@@ -105,6 +105,30 @@ export const METIN = {
     ],
     hakFotoAlt: 'Dr. Sinan Ulusan uygulamalı bir workshopta katılımcılarla çalışıyor',
 
+    sssH2: 'Sık sorulan sorular',
+    sss: [
+      [
+        'Ulusan Medikal ne iş yapar?',
+        'Ulusan Medikal, veteriner ortopedi ve omurga cerrahisi için implant sistemleri, hastaya özel implantlar ve sentetik kemik grefti geliştiren bir mühendislik şirketidir. Ürünlerini veteriner cerrahlarla birlikte tasarlar, üretimini yönetir ve kontrol eder. Merkezi Ankara’da, Hacettepe Teknokent’tedir.',
+      ],
+      [
+        'Hangi markalar Ulusan Medikal’e ait?',
+        'Travmavet, Vimics ve RebonaVet. Travmavet kırık tespiti, TTA ve omurga stabilizasyonu için titanyum implant sistemleri üretir. Vimics BT verisinden hastaya özel implantlar ve cerrahi kılavuzlar tasarlar. RebonaVet ise β‑TCP bazlı sentetik kemik greftidir.',
+      ],
+      [
+        'Ürünleri nereden satın alabilirim?',
+        'Türkiye’de ürünler doğrudan markalarımızdan satılır; ürün, katalog ve sipariş bilgisi travmavet.com, vimics.vet ve rebona.vet adreslerinde. Türkiye dışında ürünlerimizi global partnerimiz Orthomed sunar: kırık setleri Orthomed, omurga sistemleri Neuromed adıyla.',
+      ],
+      [
+        'Ürünler nasıl üretiliyor?',
+        'İmplantlar ve el aletleri, tıbbi cihaz üretiminde deneyimli üretim ortaklarımızın CNC tezgâhlarında, bizim teknik çizimlerimiz ve malzeme şartlarımızla üretilir. Gelen parçaların ölçü ve yüzey kontrolünü kendi ekibimiz yapar.',
+      ],
+      [
+        'Ulusan Medikal’i kim kurdu?',
+        'Veteriner ortopedi cerrahı Dr. Sinan Ulusan. Şirket adını kurucusunun soyadından alır; benzer adlı diğer medikal firmalarla bir bağı yoktur.',
+      ],
+    ] as [string, string][],
+
     iltH2: 'Bize yazın',
     iltLead:
       'Ortaklık, tedarik, yatırım ve kurumsal konular için bize doğrudan ulaşın. Ürün ve sipariş soruları için ilgili markanın sitesini kullanın.',
@@ -212,6 +236,30 @@ export const METIN = {
       'He founded Travmavet in 2016 and Vimics in 2023. He is a founding member and board member of the Turkish Veterinary Orthopaedics Association (VOD). Our team is made up of veterinary surgeons and engineers, based at Hacettepe Technopark in Ankara.',
     ],
     hakFotoAlt: 'Dr Sinan Ulusan working with participants at a hands-on workshop',
+
+    sssH2: 'Frequently asked questions',
+    sss: [
+      [
+        'What does Ulusan Medikal do?',
+        'Ulusan Medikal is an engineering company that develops implant systems, patient-specific implants and synthetic bone graft for veterinary orthopaedic and spinal surgery. It designs its products with veterinary surgeons and manages and inspects their manufacture. It is based at Hacettepe Technopark in Ankara, Türkiye.',
+      ],
+      [
+        'Which brands belong to Ulusan Medikal?',
+        'Travmavet, Vimics and RebonaVet. Travmavet makes titanium implant systems for fracture fixation, TTA and spinal stabilisation. Vimics designs patient-specific implants and surgical guides from CT data. RebonaVet is a β‑TCP based synthetic bone graft.',
+      ],
+      [
+        'Where can I buy the products?',
+        'Outside Türkiye, our global partner Orthomed supplies our products: fracture sets under the Orthomed name and spinal systems under the Neuromed name. In Türkiye the brands sell directly; product, catalogue and ordering information is on travmavet.com, vimics.vet and rebona.vet.',
+      ],
+      [
+        'How are the products made?',
+        'Implants and instruments are machined on the CNC lines of manufacturing partners experienced in medical devices, to our technical drawings and material specifications. Our own team checks the dimensions and surface finish of incoming parts.',
+      ],
+      [
+        'Who founded Ulusan Medikal?',
+        'Dr Sinan Ulusan, a veterinary orthopaedic surgeon. The company is named after its founder and has no connection with other medical companies with similar names.',
+      ],
+    ] as [string, string][],
 
     iltH2: 'Contact us',
     iltLead:

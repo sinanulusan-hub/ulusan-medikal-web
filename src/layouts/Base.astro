@@ -21,8 +21,10 @@ const enUrl = new URL(YOL.en.ana, site);
 const ld = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'Organization',
+  '@id': `${site.href}#kurum`,
   name: 'Ulusan Medikal',
   legalName: sirket.unvan,
+  alternateName: [sirket.kisaUnvan, 'Ulusan Medical'],
   url: site.href,
   logo: new URL('/logo.png', site).href,
   email: iletisim.eposta,
@@ -34,7 +36,16 @@ const ld = JSON.stringify({
     addressRegion: 'Ankara',
     addressCountry: 'TR',
   },
-  founder: { '@type': 'Person', name: 'Sinan Ulusan' },
+  founder: {
+    '@type': 'Person',
+    name: 'Sinan Ulusan',
+    honorificPrefix: 'Dr.',
+    jobTitle: lang === 'tr' ? 'Veteriner ortopedi cerrahı' : 'Veterinary orthopaedic surgeon',
+  },
+  knowsAbout:
+    lang === 'tr'
+      ? ['Veteriner ortopedi', 'Veteriner omurga cerrahisi', 'Hastaya özel implant', 'Sentetik kemik grefti']
+      : ['Veterinary orthopaedics', 'Veterinary spinal surgery', 'Patient-specific implants', 'Synthetic bone graft'],
   brand: [
     { '@type': 'Brand', name: 'Travmavet', url: markalar.travmavet },
     { '@type': 'Brand', name: 'Vimics', url: markalar.vimics },

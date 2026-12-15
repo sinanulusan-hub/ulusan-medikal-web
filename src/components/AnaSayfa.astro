@@ -27,6 +27,14 @@ const markaListesi = [
   { id: 'rebonavet', ad: 'RebonaVet', logo: logoRebona, url: markalar.rebonavet, alan: 'rebona.vet', ...t.marka.rebonavet },
 ];
 
+// Sık sorulan sorular: sayfada açılır liste, arama motorları ve yapay zekâ için FAQPage verisi.
+const sssLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  inLanguage: dil,
+  mainEntity: t.sss.map(([s, c]) => ({ '@type': 'Question', name: s, acceptedAnswer: { '@type': 'Answer', text: c } })),
+}).replace(/</g, '\\u003c');
+
 const calismaFoto = [
   { src: fotoTasarim, alt: t.clsFoto.tasarim },
   { src: fotoCnc, alt: t.clsFoto.cnc },
@@ -144,6 +152,21 @@ const calismaFoto = [
   </div>
 </section>
 
+<section class="bolum sss" id="sss" aria-labelledby="sss-h">
+  <div class="wrap sss-izgara">
+    <h2 id="sss-h">{t.sssH2}</h2>
+    <div class="sss-liste">
+      {t.sss.map(([soru, cevap]) => (
+        <details>
+          <summary><h3>{soru}</h3></summary>
+          <p>{cevap}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+  <script type="application/ld+json" set:html={sssLd} />
+</section>
+
 <section class="bolum iletisim" id="iletisim" aria-labelledby="iletisim-h">
   <div class="wrap iletisim-izgara">
     <div>
@@ -214,7 +237,7 @@ const calismaFoto = [
   .logo-rebonavet img { height: 44px; }
   .marka-metin { display: grid; gap: 8px; max-width: 60ch; }
   .marka-metin p { color: var(--gri); }
-  .marka-git { font-weight: 600; justify-self: start; text-underline-offset: 4px; }
+  .marka-git { font-weight: 600; justify-self: start; text-underline-offset: 4px; padding-block: 10px; margin-block: -10px; }
   @media (min-width: 960px) {
     .bolum-bas { grid-template-columns: 5fr 7fr; align-items: end; gap: 56px; margin-bottom: 56px; }
     .marka-satir { grid-template-columns: 240px 1fr auto; align-items: center; gap: 48px; padding: 36px 0; }
@@ -278,8 +301,23 @@ const calismaFoto = [
   .iletisim-liste div { padding: 16px 0; border-bottom: 1px solid var(--cizgi); display: grid; gap: 2px; }
   .iletisim-liste dt { font-size: 0.85rem; color: var(--gri); }
   .iletisim-liste dd { margin: 0; font-size: 1.08rem; font-weight: 550; }
+  .iletisim-liste dd a { display: inline-block; padding-block: 10px; margin-block: -10px; }
+
+  .sss { border-top: 1px solid var(--cizgi); }
+  .sss-izgara { display: grid; gap: 28px; }
+  .sss-liste { border-top: 1.5px solid var(--murekkep); }
+  .sss-liste details { border-bottom: 1px solid var(--cizgi); }
+  .sss-liste summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 64px; padding-block: 16px; }
+  .sss-liste summary::-webkit-details-marker { display: none; }
+  .sss-liste summary::after { content: ''; flex: none; width: 14px; height: 14px; background: linear-gradient(var(--turkuaz), var(--turkuaz)) center / 14px 2.5px no-repeat, linear-gradient(var(--turkuaz), var(--turkuaz)) center / 2.5px 14px no-repeat; transition: transform .2s; }
+  .sss-liste details[open] summary::after { transform: rotate(45deg); }
+  .sss-liste summary:hover h3 { color: var(--mavi); }
+  .sss-liste h3 { font-size: 1.08rem; }
+  .sss-liste p { margin: 0; padding-bottom: 22px; color: var(--gri); max-width: 64ch; }
+  @media (prefers-reduced-motion: reduce) { .sss-liste summary::after { transition: none; } }
   @media (min-width: 960px) {
     .iletisim-izgara { grid-template-columns: 5fr 6fr; gap: 72px; }
+    .sss-izgara { grid-template-columns: 5fr 6fr; gap: 72px; align-items: start; }
     .iletisim-liste div { grid-template-columns: 140px 1fr; align-items: baseline; }
   }
 </style>
